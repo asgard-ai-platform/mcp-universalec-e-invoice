@@ -23,20 +23,28 @@
 
 ## 快速開始
 
+### 安裝
+
 ```bash
-# 安裝
+pip install mcp-universalec-e-invoice
+```
+
+或由原始碼安裝：
+
+```bash
+# Setup
 uv venv && source .venv/bin/activate
 uv pip install -e ".[dev]"
 
-# 設定憑證
+# Configure credentials
 cp .env.example .env
-# 編輯 .env 填入你的汎宇電商憑證
+# Edit .env with your Universal EC credentials
 
-# 啟動伺服器
+# Run server
 python mcp_server.py
 ```
 
-## 設定
+### 設定
 
 建立 `.env` 檔案，填入汎宇電商 POS 機憑證：
 
@@ -51,6 +59,36 @@ EINVOICE_POS_SN=your_pos_sn
 |---|---|
 | 測試機 | `https://epostw.einvoice.com.tw/GetInvoice.ashx` |
 | 正式機 | `https://eposw.einvoice.com.tw/GetInvoice.ashx` |
+
+若不使用 `.env` 檔案，請在 MCP client 設定的 `env` 區塊設定相同的變數。伺服器會讀取 `EINVOICE_BASE_URL`、`EINVOICE_SELLER_ID`、`EINVOICE_POS_ID` 與 `EINVOICE_POS_SN`；賣方統編、POS 機代號與 POS 機序號請向汎宇電商帳號取得。
+
+### 搭配 Claude Code 使用
+
+```bash
+claude mcp add --transport stdio universalec-e-invoice -e EINVOICE_BASE_URL=https://epostw.einvoice.com.tw/GetInvoice.ashx -e EINVOICE_SELLER_ID=your-seller-id -e EINVOICE_POS_ID=your-pos-id -e EINVOICE_POS_SN=your-pos-sn -- mcp-universalec-e-invoice
+```
+
+上述 URL 為測試機端點；開立正式發票時，請改用上表的正式機 URL。
+
+### 搭配 Claude Desktop 使用
+
+加入你的 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "universalec-e-invoice": {
+      "command": "mcp-universalec-e-invoice",
+      "env": {
+        "EINVOICE_BASE_URL": "https://epostw.einvoice.com.tw/GetInvoice.ashx",
+        "EINVOICE_SELLER_ID": "your-seller-id",
+        "EINVOICE_POS_ID": "your-pos-id",
+        "EINVOICE_POS_SN": "your-pos-sn"
+      }
+    }
+  }
+}
+```
 
 ## 專案結構
 
@@ -85,7 +123,7 @@ mcp-universalec-e-invoice/
     └── test_regression.py          # 即時 API 測試
 ```
 
-## 工具列表 (27 個)
+## 工具（27）
 
 ### 系統
 | 工具 | 代碼 | 說明 |
