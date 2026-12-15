@@ -13,7 +13,7 @@ An open-source [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) 
 
 Built for [Claude Code](https://claude.ai/code) and any MCP-compatible AI client. Enables AI agents to issue invoices, void invoices, manage invoice numbers, query cancellation status, and handle allowances through natural language.
 
-## Features
+## What This Does
 
 - **27 MCP tools** — Full coverage of all Universal EC e-invoice API function codes
 - **stdio JSON-RPC 2.0** — Standard MCP transport protocol
@@ -22,6 +22,14 @@ Built for [Claude Code](https://claude.ai/code) and any MCP-compatible AI client
 - **TDD tested** — 53 unit tests + 5 live regression tests
 
 ## Quick Start
+
+### Install
+
+```bash
+pip install mcp-universalec-e-invoice
+```
+
+Or from source:
 
 ```bash
 # Setup
@@ -36,7 +44,7 @@ cp .env.example .env
 python mcp_server.py
 ```
 
-## Configuration
+### Configuration
 
 Create a `.env` file with your Universal EC POS credentials:
 
@@ -51,6 +59,36 @@ EINVOICE_POS_SN=your_pos_sn
 |---|---|
 | Test (測試機) | `https://epostw.einvoice.com.tw/GetInvoice.ashx` |
 | Production (正式機) | `https://eposw.einvoice.com.tw/GetInvoice.ashx` |
+
+Set the same variables in the `env` block of your MCP client config when you do not use a `.env` file. The server reads `EINVOICE_BASE_URL`, `EINVOICE_SELLER_ID`, `EINVOICE_POS_ID` and `EINVOICE_POS_SN`; get the seller ID, POS ID and POS serial number from your Universal EC account.
+
+### Use with Claude Code
+
+```bash
+claude mcp add --transport stdio universalec-e-invoice -e EINVOICE_BASE_URL=https://epostw.einvoice.com.tw/GetInvoice.ashx -e EINVOICE_SELLER_ID=your-seller-id -e EINVOICE_POS_ID=your-pos-id -e EINVOICE_POS_SN=your-pos-sn -- mcp-universalec-e-invoice
+```
+
+The URL above is the test (測試機) endpoint; use the production URL from the table above for live invoices.
+
+### Use with Claude Desktop
+
+Add to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "universalec-e-invoice": {
+      "command": "mcp-universalec-e-invoice",
+      "env": {
+        "EINVOICE_BASE_URL": "https://epostw.einvoice.com.tw/GetInvoice.ashx",
+        "EINVOICE_SELLER_ID": "your-seller-id",
+        "EINVOICE_POS_ID": "your-pos-id",
+        "EINVOICE_POS_SN": "your-pos-sn"
+      }
+    }
+  }
+}
+```
 
 ## Project Structure
 
@@ -85,7 +123,7 @@ mcp-universalec-e-invoice/
     └── test_regression.py          # Live API tests
 ```
 
-## Tools (27 total)
+## Tools (27)
 
 ### System
 | Tool | Code | Description |
